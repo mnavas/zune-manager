@@ -482,7 +482,7 @@
 <section class="section features" id="features">
   <div class="section-inner">
     <div class="section-label">Features</div>
-    <h2 class="section-title">The whole pipeline, one command</h2>
+    <h2 class="section-title">The whole pipeline, one drop</h2>
     <p class="section-sub">No desktop Zune software, no Windows, no manual tagging — just a folder in, an album on the device out.</p>
 
     <div class="feature-grid">
@@ -526,19 +526,19 @@
       <div class="feature-card">
         <div class="feature-icon">🔎</div>
         <h3>Preview before you commit</h3>
-        <p><code>--dry-run</code> shows the exact plan — matched release, track order, what gets transcoded — and stages the files without touching the device, so you can inspect before uploading.</p>
+        <p>Every album gets a card with the matched release, track order and what gets transcoded, which you can check and edit before sending. <b>Prepare only</b> (or <code>--dry-run</code>) stages the files without touching the device, so you can inspect before uploading.</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">📀</div>
         <h3>Batch a whole shelf</h3>
-        <p><code>zune_batch.py</code> runs several album folders in a row and prints an OK / FAIL summary at the end — load a stack of albums unattended.</p>
+        <p>Drop a folder of albums on the app and each one becomes a card; one <b>Send to Zune</b> button loads them all, one after another, with a status per album. From the terminal, <code>zune_batch.py</code> does the same with an OK / FAIL summary.</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">🎚️</div>
         <h3>You stay in control</h3>
-        <p>Override the detected artist or album, skip the online lookup to trust your own tags, or use <code>--replace</code> to cleanly re-add an artist from scratch.</p>
+        <p>Edit the artist, album, year or genre right on the card, look the album up again, switch off MusicBrainz to trust your own tags, or tick <b>Replace this artist on the Zune</b> to cleanly re-add an artist from scratch.</p>
       </div>
 
     </div>
@@ -556,8 +556,8 @@
       <div class="how-step">
         <div class="how-num">1</div>
         <div>
-          <h3>Point at a folder</h3>
-          <p>Give it an album directory. It reads the tags to detect the artist and album, then looks up the canonical release on MusicBrainz.</p>
+          <h3>Drop the albums</h3>
+          <p>Drag album folders onto zune manager (or point <code>zune_add.py</code> at one). It reads the tags, then looks up the canonical release on MusicBrainz.</p>
         </div>
       </div>
       <div class="how-step">
@@ -570,8 +570,8 @@
       <div class="how-step">
         <div class="how-num">3</div>
         <div>
-          <h3>Confirm the plan</h3>
-          <p>It prints the proposed upload — artist, album, year, track order — and waits for your OK (or skip the prompt with <code>--yes</code>).</p>
+          <h3>Check the card</h3>
+          <p>Each album shows its artist, album, year, cover and track order. Fix anything you like, then press <b>Send to Zune</b>. The status corner tells you when the Zune is plugged in.</p>
         </div>
       </div>
       <div class="how-step">
