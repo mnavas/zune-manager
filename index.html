@@ -401,7 +401,10 @@
       .section { padding: 3.5rem 1.25rem; }
       .specs-table th, .specs-table td { padding: 0.7rem 0.9rem; font-size: 0.8rem; }
     }
-  </style>
+  .app-shot { max-width: 980px; margin: 3rem auto 0; }
+.app-shot img { width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 24px 60px rgba(0,0,0,.45); display: block; }
+.app-shot figcaption { margin-top: .75rem; color: var(--gray-500); font-size: .875rem; text-align: center; }
+</style>
 </head>
 <body>
 
@@ -437,9 +440,9 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-badge">🎧 Open source · Linux CLI</div>
+  <div class="hero-badge">🎧 Open source · Linux app + CLI</div>
   <h1>Load albums onto your<br/><span class="highlight">Zune HD</span> from Linux</h1>
-  <p>Point it at an album folder and it does the whole job in one command: canonical metadata, cover art, FLAC→MP3, clean tags, USB upload — and it never leaves a duplicate artist behind.</p>
+  <p>Drop album folders on the app (or point the command line at one) and it does the whole job: canonical metadata, cover art, FLAC→MP3, clean tags, USB upload — and it never leaves a duplicate artist behind.</p>
   <div class="hero-actions">
     <a href="https://github.com/mnavas/zune-manager" class="btn btn-primary">⬇ Get it on GitHub</a>
     <a href="docs/user-guide.md" class="btn btn-outline">Read the docs</a>
@@ -468,6 +471,11 @@
     </div>
     <div class="device-caption">one command · tagged, art-embedded, on the device</div>
   </div>
+
+  <figure class="app-shot">
+    <img src="assets/app.jpg" alt="zune manager: an album card with its cover, matched metadata and track list, ready to send" />
+    <figcaption>The desktop app: drop albums in, check each card, press <em>Send to Zune</em>.</figcaption>
+  </figure>
 </section>
 
 <!-- FEATURES -->
@@ -618,15 +626,15 @@
       <div class="step">
         <div class="step-num">2</div>
         <div>
-          <h3>Install deps</h3>
-          <p>ffmpeg/ffprobe plus Python <code>mutagen</code>. On PEP-668 systems use the system package or a local venv (see the install doc).</p>
+          <h3>Install the app</h3>
+          <p>Run <code>./install-desktop.sh</code>: it builds its own Python environment and tells you if ffmpeg, the tools or the keys are missing.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <div>
           <h3>Add the album</h3>
-          <p>Connect the Zune HD (with <code>~/.mtpz-data</code> present), then point <code>zune_add.py</code> at a folder.</p>
+          <p>Connect the Zune HD (with <code>~/.mtpz-data</code> present), drop album folders on <em>zune manager</em> — or point <code>zune_add.py</code> at one.</p>
         </div>
       </div>
     </div>
@@ -636,9 +644,11 @@
 git clone https://github.com/mnavas/zune-manager.git
 cd zune-manager
 
-<span class="cm"># mutagen — a local venv works on externally-managed Python (PEP 668)</span>
-python3 -m venv --system-site-packages .venv
-.venv/bin/pip install mutagen
+<span class="cm"># The desktop app: adds “zune manager” to your app grid (builds .venv itself)</span>
+./install-desktop.sh
+
+<span class="cm"># …or just the Python environment, for the command line</span>
+./setup-venv.sh
 
 <span class="cm"># Point at the compiled XuneSyncLibrary tools (if not the default)</span>
 <span class="k">export</span> XUNE_BUILD=~/Code/XuneSyncLibrary/build

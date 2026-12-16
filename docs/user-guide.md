@@ -17,6 +17,29 @@ album.
 
 ---
 
+## The desktop app
+
+Install it once with `./install-desktop.sh`, then open **zune manager** from
+your apps.
+
+1. **Add albums** — drop folders on the window, or use *Add albums…*
+   (pick several at once). Dropping a folder that holds album folders adds
+   every album inside it.
+2. **Check each card** — the cover, artist, album, year and genre come from
+   MusicBrainz and the Cover Art Archive (untick *Look up on MusicBrainz* to
+   use the files' own tags). Every field is editable; *Tracks ▾* shows the
+   track list, and titles can be edited by double-clicking. If the match is
+   wrong, fix the artist or album and press *Look up again*.
+3. **Send** — plug in the Zune, unlock its screen, and press *Send to Zune*.
+   Albums go one at a time with their own progress; the duplicate-artist
+   merge runs after each one, as with the command line.
+
+*Prepare only* converts and tags into a temporary folder without touching
+the device, like `--dry-run`. *Replace this artist on the Zune* is the
+same as `--replace`, and asks before it's turned on. *Show log* shows the
+full output; it opens by itself if an upload fails. *Read library* counts the
+songs, albums and artists on the device (read-only).
+
 ## The command at a glance
 
 ```bash

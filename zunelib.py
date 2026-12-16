@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
@@ -38,8 +39,20 @@ ART_SIZE = 500                          # embedded cover px (baseline jpeg)
 MP3_BITRATE = "320k"
 
 
+_log_sink = None
+
+
+def set_log_sink(fn) -> None:
+    """Send log lines to fn(msg) instead of stdout (the desktop app uses this)."""
+    global _log_sink
+    _log_sink = fn
+
+
 def log(msg: str):
-    print(msg, flush=True)
+    if _log_sink is not None:
+        _log_sink(msg)
+    else:
+        print(msg, flush=True)
 
 
 # ── Device control ─────────────────────────────────────────────────────────
@@ -141,14 +154,26 @@ def device_merge_artist(name: str) -> tuple[int, str]:
 
 
 # ── Online metadata (MusicBrainz + Cover Art Archive) ──────────────────────
-def _http_json(url: str) -> dict | None:
+def _http_json(url: str, retries: int = 4) -> dict | None:
+    """GET JSON. MusicBrainz answers 503 when asked too often (it allows about
+    one request a second), so back off and retry instead of giving up."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=25) as r:
-            return json.load(r)
-    except Exception as e:
-        log(f"  http error: {e}")
-        return None
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503) and attempt < retries:
+                wait = 2 * (attempt + 1)
+                log(f"  MusicBrainz is busy, retrying in {wait}s…")
+                time.sleep(wait)
+                continue
+            log(f"  http error: {e}")
+            return None
+        except Exception as e:
+            log(f"  http error: {e}")
+            return None
+    return None
 
 
 def _http_bytes(url: str) -> bytes | None:

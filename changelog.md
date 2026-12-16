@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.2.0
+
+- **Desktop app** (`zune_manager_app.py`, PySide6): drop album folders (or a
+  folder of albums) on the window; each becomes a card with its cover and
+  editable artist, album, year, genre and track titles. *Look up again*
+  re-searches MusicBrainz with what you typed. *Send to Zune* uploads the
+  queue one album at a time with per-album progress, then merges duplicate
+  artists as before. *Prepare only* (= `--dry-run`), *Replace this artist*
+  (= `--replace`, with a confirmation), a log panel, live device status and a
+  read-only *Read library* count.
+- **Installer**: `install-desktop.sh` adds “zune manager” to the GNOME app
+  grid with its own icon and reports missing ffmpeg / XuneSyncLibrary tools /
+  MTPZ keys; `run.sh` rebuilds `.venv` if a Python upgrade breaks it;
+  `setup-venv.sh` builds it by hand (mutagen + PySide6, `requirements.txt`).
+- **`pipeline.py`**: the album steps (analyze → stage → send) moved out of
+  `zune_add.py` so the app and the command line share them. The command line
+  behaves as before, except that `--artist` / `--album` now win over the
+  MusicBrainz spelling instead of being silently replaced by it.
+- **MusicBrainz busy answers** (503/429) are retried with a short back-off
+  instead of being treated as "no match".
+
 ## v0.1.0
 
 First public release.

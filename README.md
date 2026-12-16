@@ -1,7 +1,9 @@
 # zune-manager
 
-Automated album loader for the **Zune HD** on Linux. Point it at an album
-folder and it does the whole pipeline in one command:
+Automated album loader for the **Zune HD** on Linux — a desktop app and a
+command line. Point it at an album folder and it does the whole pipeline:
+
+![zune manager: an album looked up and ready to send](assets/app.jpg)
 
 1. Detects the artist/album from tags (or folder name)
 2. Looks up canonical metadata on **MusicBrainz** (correct titles, track order, year)
@@ -15,6 +17,24 @@ folder and it does the whole pipeline in one command:
    empty duplicate). It never deletes an artist object that still owns tracks —
    on the Zune HD that cascade-deletes the music.
 
+## Desktop app
+
+```bash
+./install-desktop.sh          # adds “zune manager” to your app grid
+```
+
+It builds its own Python environment the first time (and rebuilds it if a
+system Python upgrade breaks it), and tells you if ffmpeg, the
+XuneSyncLibrary tools or the MTPZ keys are missing. `--remove` uninstalls it.
+
+Drop album folders on the window (or a folder of albums), check each card —
+cover, artist, album, year, genre and track titles are all editable, and
+**Look up again** searches MusicBrainz with what you typed — then press
+**Send to Zune**. Albums go one after another, each with its own progress;
+**Prepare only** converts and tags without touching the device, and
+**Show log** shows exactly what ran. The top right shows whether the Zune is
+plugged in, and **Read library** counts what's on it (read-only).
+
 ## Requirements
 - The compiled XuneSyncLibrary tools in `XUNE_BUILD`
   (`upload_test_cli`, `delete_artist`, `delete_object`, `set_artist_media_id`).
@@ -22,17 +42,11 @@ folder and it does the whole pipeline in one command:
 - `~/.mtpz-data` present (MTPZ auth keys for the Zune HD).
 - `ffmpeg`/`ffprobe`, and Python `mutagen`.
 
-On Debian/Ubuntu the system Python is externally-managed (PEP 668), so
-`pip install mutagen` is blocked. Install it one of these ways:
+`./setup-venv.sh` builds `.venv` with mutagen and PySide6 (the desktop
+installer runs it for you). Use the venv's Python for the command line:
 
 ```bash
-# system package (needs sudo)
-sudo apt install python3-mutagen
-
-# or a project-local venv that also sees system packages (ffmpeg, etc.)
-python3 -m venv --system-site-packages .venv
-.venv/bin/pip install mutagen
-# then run the tool with the venv's interpreter:
+./setup-venv.sh
 .venv/bin/python zune_add.py "/path/to/album"
 ```
 
@@ -65,9 +79,12 @@ python3 zune_batch.py "/path/AlbumA" "/path/AlbumB" "/path/AlbumC"
   metadata, and album art.
 
 ## Files
-- `zune_add.py` — the CLI orchestrator
+- `zune_manager_app.py` — the desktop app (PySide6)
+- `pipeline.py` — the album steps both front ends share: analyze → stage → send
+- `zune_add.py` — the command line
 - `zunelib.py`  — device control, MusicBrainz/CAA lookup, conversion, tagging
 - `zune_batch.py` — add multiple album folders in one run
+- `install-desktop.sh`, `run.sh`, `setup-venv.sh` — app launcher and environment
 
 ## Documentation
 

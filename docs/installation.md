@@ -55,30 +55,25 @@ git clone https://github.com/mnavas/zune-manager.git
 cd zune-manager
 ```
 
-That's the whole install — the scripts run in place.
-
-### Installing mutagen
-
-On modern Debian/Ubuntu the system Python is **externally managed** (PEP 668),
-so `pip install mutagen` is blocked. Use one of:
+Then either install the desktop app:
 
 ```bash
-# A — system package (needs sudo)
-sudo apt install python3-mutagen
-
-# B — a project-local venv that still sees system packages (ffmpeg stays available)
-python3 -m venv --system-site-packages .venv
-.venv/bin/pip install mutagen
+./install-desktop.sh          # “zune manager” in your app grid; --remove undoes it
 ```
 
-With a venv, run the tool with the venv's interpreter:
+or just build the Python environment for the command line:
 
 ```bash
+./setup-venv.sh               # .venv with mutagen + PySide6
 .venv/bin/python zune_add.py "/path/to/album"
 ```
 
+The installer builds `.venv` itself and lists anything still missing
+(ffmpeg, the XuneSyncLibrary tools, `~/.mtpz-data`). The app's launcher
+rebuilds `.venv` automatically if a system Python upgrade breaks it.
+
 (Elsewhere in these docs the command is written as `python3 zune_add.py …`;
-substitute `.venv/bin/python` if you went the venv route.)
+use `.venv/bin/python` instead.)
 
 ---
 

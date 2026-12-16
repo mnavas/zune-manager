@@ -23,17 +23,25 @@ are fully exercised by `--dry-run`.
 
 ```
 zune-manager/
-├── zune_add.py     Orchestrator — CLI, detect → lookup → art → plan → stage → upload → merge
+├── zune_manager_app.py  Desktop app (PySide6): album cards, one background worker for all jobs
+├── pipeline.py     The album steps: analyze() → stage() → send(); AlbumPlan / Track
+├── zune_add.py     Command line over pipeline.py: show the plan, confirm, stage, send
 ├── zunelib.py      Helpers — device control, MusicBrainz/CAA, convert, tag, dataclasses
 ├── zune_batch.py   Runs several album folders in sequence, forwards args after `--`
 ├── README.md       Overview + usage
 ├── changelog.md    Version history
 ├── docs/           installation · user-guide · architecture
-└── assets/         deuna-qr.png (support)
+├── install-desktop.sh · run.sh · setup-venv.sh   app launcher + self-repairing .venv
+└── assets/         app icon, screenshot, deuna-qr.png (support)
 ```
 
-`zune_add.py` imports `zunelib as z`; `zune_batch.py` just subprocesses
-`zune_add.py` once per folder. Nothing else is interdependent.
+`pipeline.py` imports `zunelib as z`; `zune_add.py` and the app both call
+`pipeline`. `zune_batch.py` just subprocesses `zune_add.py` once per folder.
+`zunelib.set_log_sink(fn)` redirects `log()` (the app sends it to its log
+panel); the app runs every job — lookups, uploads, library reads — on one
+worker thread, one at a time, since MusicBrainz allows about one request a
+second and the Zune can only do one thing at once. MusicBrainz `503`/`429`
+answers are retried with a short back-off.
 
 ---
 
@@ -56,7 +64,7 @@ your own contact.
 
 ---
 
-## The Pipeline (`zune_add.py:main`)
+## The Pipeline (`pipeline.py`)
 
 ```
 find_audio(folder)                     # recurse, collect known audio extensions
